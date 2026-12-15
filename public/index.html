@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-spell-corrector | @jmjlabs SymSpell &amp; Bayesian Noisy-Channel Inspector</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-spell-corrector</h1>
+      </div>
+      <span class="pill">SymSpell Symmetric-Delete (d &le; 2) + Bayesian Noisy-Channel P(w)P(x|w)</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-title">1. DOCUMENT STREAM AUTO-CORRECTOR</div>
+        <textarea id="prose-input" rows="6" spellcheck="false">Thier distributd systms guarentee determinstic performnce without unnecesary latncy spikes.</textarea>
+        <div style="margin:0.65rem 0;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:var(--mono);font-size:0.74rem;color:var(--muted)">Preserves punctuation, numbers, acronyms &amp; case</span>
+          <button type="button" id="fix-btn" class="btn-primary">Run Bayesian Stream Fix</button>
+        </div>
+        <div id="prose-output" class="output-box"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">2. CANDIDATE POSTERIOR &amp; DAMERAU-LEVENSHTEIN INSPECTOR</div>
+        <div class="inline-row">
+          <input id="word-input" type="text" value="accomodate" placeholder="Inspect typo (e.g. peotryy, seperate)..." />
+          <button type="button" id="inspect-btn" class="btn-primary">Rank Top-5</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Edit Dist</th>
+              <th>Corpus Freq</th>
+              <th>Log Posterior</th>
+            </tr>
+          </thead>
+          <tbody id="cand-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

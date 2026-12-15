@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "app-spell-corrector"
+version = "1.0.0"
+description = "Bayesian noisy-channel & SymSpell delete-indexed Damerau-Levenshtein spell correction engine, context-aware bigram ranker, and CLI built in pure Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jinto Josan", email = "jinto@jmjlabs.io" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.8.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.8.0",
+]
+
+[project.scripts]
+spell-corrector = "spell_corrector.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spell_corrector"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
